@@ -1,0 +1,10 @@
+# If the project folder itself is the URL (http://localhost/isdadiretso/), send requests into public/.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|config|database|resources|routes|storage|tests|docs)(/|$) - [F,L]
+    RewriteRule ^\.env - [F,L]
+    RewriteRule ^$ public/ [L]
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
